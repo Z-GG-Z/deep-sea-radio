@@ -1,0 +1,11 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
+const read=(f,encoding='utf8')=>fs.readFileSync(path.resolve(__dirname,"src",f),encoding)
+const music=read('music.js'),app=read('app.js')+'\n'+read('radio.js'),render=read('draw.js')+'\n'+read('motion.js')
+new vm.Script([music,app,render].join('\n'))
+const fields={PROMPTS:read('art.txt'),BOAT:read('boat.svg'),MUSIC:music,APP:app,RENDER:render,CSS:read('style.css')+read('extra.css')}
+for(let i=0;i<3;i++)fields['SEA'+i]='data:image/webp;base64,'+read('sea'+i+'.webp','base64')
+const sub=s=>s.replace(/@@([A-Z0-9]+)@@/g,(_,k)=>fields[k])
+let output=sub(sub(read('game.html')))
+if(output.includes('@@')) throw new Error('unresolved field')
+fs.writeFileSync(path.resolve(__dirname,'index.html'),output)
+console.log('Built HTML',output.length)

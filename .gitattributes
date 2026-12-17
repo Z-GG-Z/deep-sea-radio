@@ -1,0 +1,6 @@
+* -text
+*.webp binary
+*.png binary
+*.jpg binary
+*.js diff=js
+*.cjs diff=js

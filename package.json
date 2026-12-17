@@ -1,0 +1,16 @@
+{
+  "name": "deep-sea-radio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "深海电台 · 离线音乐探索游戏和竖屏短片",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test/verify.cjs",
+    "test:browser": "node scripts/browser.cjs playtest",
+    "soundtrack": "node scripts/soundtrack.cjs",
+    "video": "node video/render.cjs"
+  },
+  "engines": {
+    "node": ">=22.15"
+  }
+}

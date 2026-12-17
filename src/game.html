@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061d2a"><title>深海电台 · 第 17 频道</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23072232' width='32' height='32' rx='10'/%3E%3Cpath stroke='%23ffc464' stroke-width='2.6' stroke-linecap='round' d='M5 14v4m5-9v14m6-18v22m6-18v14m5-9v4'/%3E%3C/svg%3E">
+<style>@@CSS@@</style>
+</head>
+<body class="home">
+<main id="world">
+<div class="ocean" id="sea0"></div><div class="ocean" id="sea1"></div><div class="ocean" id="sea2"></div>
+<div id="shade"></div>
+<canvas id="life" aria-hidden="true"></canvas>
+<div id="boat">@@BOAT@@</div>
+<div id="dive"><p class="latin">CHANNEL 17</p><big id="counter"></big><p id="destination"></p></div>
+<div id="objects" hidden></div>
+<div id="nav">
+ <button id="brand" aria-label="返回标题画面" title="返回标题画面">
+ <svg width="47" height="40" viewBox="0 0 50 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.9">
+ <path d="M3 18v5M10 12v13M17 17v7M24 6v14M31 11v8M38 15v7M45 18v5M3 30Q13 35 23 29T45 30"/></svg>
+ <span>CHANNEL <b>17</b></span></button>
+ <button id="location" class="glass" hidden title="查看海域"><em id="depth"></em><span id="area"></span><i data-i="chev"></i></button>
+ <span class="fill"></span>
+ <button id="leave" class="glass" hidden><i data-i="x"></i>结束收听</button>
+ <button id="mix" class="glass" hidden><i data-i="mix"></i><span>混音台</span><small id="count"></small></button>
+ <button id="help" class="circle" aria-label="航行手册" title="航行手册" hidden><i data-i="help"></i></button>
+ <button id="sound" class="circle" aria-label="静音" title="静音"></button>
+ <button id="screen" class="circle" aria-label="全屏" title="全屏"><i data-i="full"></i></button>
+</div>
+<section id="hero">
+ <div class="eyebrow">DEEP SEA RADIO</div>
+ <h1>深海电台</h1>
+ <p id="intro">十七年前，海底的电台停止了广播。<br>驾驶「浮游号」，用六种声音唤醒它。</p>
+ <div class="actions">
+  <button class="primary" id="start"><i data-i="dive"></i><span>开始下潜</span></button>
+  <button class="plain" id="guide"><i data-i="book"></i>航行手册</button>
+ </div>
+</section>
+<div id="homeFoot"><span><i data-i="phones"></i>戴上耳机，听见海洋</span><span id="depthMark"><i data-i="waves"></i> 17 m</span></div>
+<section id="hud" hidden>
+ <div class="hudHint"><span class="dot"></span><span id="tip"></span></div>
+ <div id="rack"></div>
+ <button id="ping" class="glass"><i data-i="sonar"></i>声呐<kbd>空格</kbd></button>
+ <button id="next" class="primary" hidden></button>
+</section>
+<section id="radio" hidden>
+ <div id="onAir"><span class="dot"></span><span id="liveText">ON AIR</span></div>
+ <div id="sleeve"><div class="eyebrow" id="where">CHANNEL 17</div><h2>给夜航者的歌</h2>
+ <div id="verse"></div></div>
+ <div id="deck">
+  <button class="circle" id="listenNow" aria-label="暂停播放"></button>
+  <span id="nowTime"></span>
+  <div id="scrub"><canvas id="waveform"></canvas><input type="range" min="0" max="1000" value="0" id="seek" aria-label="广播播放位置"></div>
+  <span id="totalTime"></span>
+  <button class="glass" id="saveLong"><i data-i="save"></i>导出完整版</button>
+  <button class="glass" id="reedit"><i data-i="mix"></i>混音台</button>
+ </div>
+</section>
+<div id="toast" role="status" hidden></div>
+<section id="tuning" class="panel" hidden>
+ <div class="line">
+  <div class="emblem" id="emblem"></div>
+  <div><h3 id="voice"></h3><div class="fine" id="tone"></div></div>
+  <strong id="freq"></strong>
+  <button class="circle small" id="cancel" aria-label="退出调频"><i data-i="x"></i></button>
+ </div>
+ <div id="dial">
+  <div id="ticks"></div><div id="band"></div><div id="needle"></div>
+  <input type="range" id="tuner" min="0" max="1000" step="1" aria-label="调频指针">
+ </div>
+ <div id="dialLabel"><span>80.0</span><span>90.0</span><span>100.0</span><span>110.0</span></div>
+ <div id="dialTip"></div>
+ <div id="progress"></div>
+</section>
+<div id="veil" hidden>
+ <article id="modal" class="panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <button class="circle small" id="close" aria-label="关闭"><i data-i="x"></i></button>
+  <section id="content"></section>
+ </article>
+</div>
+</main>
+<script>
+@@MUSIC@@
+@@APP@@
+@@RENDER@@
+</script>
+<!-- Art direction and production notes can also be read inside 航行手册. -->
+<template id="artNotes">@@PROMPTS@@</template>
+</body>
+</html>
